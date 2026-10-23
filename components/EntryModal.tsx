@@ -180,10 +180,10 @@ export default function EntryModal({
 
   return (
     <div
-      className="fixed inset-0 bg-black/25 backdrop-blur-sm z-50 flex items-center justify-center px-8 py-4"
+      className="fixed inset-0 bg-black/25 backdrop-blur-sm z-50 flex items-center justify-center px-3 py-4"
       onClick={(e) => { if (e.target === e.currentTarget) { handleClose(); } }}
     >
-      <div ref={modalRef} className="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden">
+      <div ref={modalRef} className="bg-white rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-stone-50">
           <div>

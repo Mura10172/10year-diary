@@ -19,8 +19,8 @@
 ## 開発環境・ツール
 
 ### パス指定
-- ファイルアクセスは必ず以下の変数経由で行う:
-  PROJ=$(find /c/Users/takes -maxdepth 6 -name "package.json" -path "*/10year-diary/*" | head -1 | sed 's|/package.json||')
+- プロジェクトの場所は `C:\AI\10year-diary`。ファイルアクセスは以下の変数経由で行う:
+  PROJ=/c/AI/10year-diary
 - Write ツールや直接パス指定は文字コード正規化の差異で別ファイルに書き込まれることがある
 - ファイルの書き込みは Bash + Node.js で行う（Write ツールは使わない）
 

@@ -63,7 +63,15 @@ export default function Home() {
       const data = await res.json();
       if (data.ok && Array.isArray(data.entries)) {
         // Step1: Sheets -> Local（Sheetsが新しければ上書き）
-        const sheetsMap = new Map<string, Entry>(data.entries.map((e: Entry) => [e.date, e]));
+        // 同じ日付の行が複数あるときは、更新日時が新しい方を採用する
+        // （古い行を採用すると、毎回 Local の方が新しいと判定され、再送が繰り返されるため）
+        const sheetsMap = new Map<string, Entry>();
+        data.entries.forEach((e: Entry) => {
+          const prev = sheetsMap.get(e.date);
+          if (!prev || Number(e.updatedAt ?? 0) > Number(prev.updatedAt ?? 0)) {
+            sheetsMap.set(e.date, e);
+          }
+        });
         data.entries.forEach((entry: Entry) => {
           const local = getEntry(entry.date);
           if (!local || entry.updatedAt > local.updatedAt) {
